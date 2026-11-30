@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { storage } from '../storage';
+import { finalSections } from '../data/finalReview.jsx';
+
+const finalItems = finalSections.flatMap((s) => s.items.map((it) => ({ id: it.id, q: it.q, section: s.title })));
 
 /**
  * Global "Review Later" tab. Surfaces every block and question that has
@@ -52,8 +55,18 @@ export default function ReviewLaterView({ chapters, exams = [], onNavigate }) {
         link: `ch${chId}`
       };
     }
-    // studyguide:exam:q{X} (Quiz 1), studyguide:exam2:q{X} (Quiz 2), ...
-    const ex = key.match(/^(studyguide:exam\d*):q(\d+)$/);
+    // studyguide:final:item:{id} — an item on the Final Review page
+    const fr = key.match(/^studyguide:final:item:(.+)$/);
+    if (fr) {
+      const item = finalItems.find((it) => it.id === fr[1]);
+      return {
+        group: 'Final Review Page',
+        label: `📘 ${item ? `${item.section} — ${item.q.slice(0, 80)}${item.q.length > 80 ? '…' : ''}` : fr[1]}`,
+        link: 'finalreview'
+      };
+    }
+    // studyguide:exam:q{X} (Quiz 1), studyguide:exam2:q{X} (Quiz 2), studyguide:examfinal:q{X}
+    const ex = key.match(/^(studyguide:exam(?:\d*|final)):q(\d+)$/);
     if (ex) {
       const set = exams.find((e) => e.prefix === ex[1]);
       const qIdx = Number(ex[2]);

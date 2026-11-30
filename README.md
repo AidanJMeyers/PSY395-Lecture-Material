@@ -37,6 +37,19 @@ Where the slides are too thin to study from, background is filled in and shown i
 
 Progress saves automatically in your browser via `localStorage`.
 
+## The Final Review page
+
+`src/data/finalReview.jsx` + `src/components/FinalReviewView.jsx` build a dedicated comprehensive
+study page organized line-by-line around Dr. Held's *Aging Final Review* sheet — 26 review items in
+nine sections, each answered from the lectures and each linking back to the lecture it came from,
+followed by build orders for the four most likely essay prompts.
+
+Each item can be marked **Know it** or **Shaky** (saved per item), notes collect in Review Later,
+and the page supports *Collapse all* for self-quizzing, a *Not yet known* filter, and printing.
+
+The matching practice test is `src/data/exam_final.js` — **30 multiple choice + 4 short answer
+essays**, her stated format, with sample answers, rubric key points and self-grading.
+
 ## Adding a new quiz
 
 1. Create `src/chapters/L6_<slug>.jsx` following the shape of an existing lecture file
@@ -69,6 +82,9 @@ Quiz 1: the annotated lecture slides (Lectures 1–3), the three student slide d
 Quiz 2: the annotated Laws & Policies slides (Sep 14) and the Day 2 student deck (Sep 16), plus the professor's quiz outline.
 Quiz 3: the annotated Quiz 3 lecture slides (Cognitive Changes Sep 21, Dementia Sep 23, Creativity Sep 28).
 Quiz 4: the Creativity Day 2 and Friendships & Relationships student decks, plus the sources she cited on them — Felmlee & Muraco (2009), Shen et al. (2025, *Nature Human Behaviour*), the U. Michigan National Poll on Healthy Aging (2024), and Smith et al. (2020).
+Quiz 5: the Mental Health in Older Adulthood decks (Day 1 and Day 2), plus the FBI 2023 Elder Fraud Report for the figures her slide left blank.
+Quiz 6: the Longevity, Health & Functioning deck, plus the final run of mental-health slides (terminology and the two media debriefs).
+Final exam: Dr. Held's "Aging Final Review" sheet, plus the two guest lectures she uploaded to Canvas — AdventHealth Hospice's "Hospice 101" and Dr. Stacey Dunn's "Old Is Not a Diagnosis" — and the sources they cite (IOM 1997; Levy, Slade, Kunkel & Kasl 2002; Chang et al. 2020; Van Orden et al. 2010; Hill & Turiano 2014; Carstensen et al. 2011; Brown et al. 2019; CDC/NCHS 2021–22).
 
 ---
 

@@ -19,5 +19,9 @@ import L7 from '../chapters/L7_dementia.jsx';
 import L8 from '../chapters/L8_creativity.jsx';
 import L9 from '../chapters/L9_selfexpression_wisdom.jsx';
 import L10 from '../chapters/L10_friendships_relationships.jsx';
+import L11 from '../chapters/L11_mental_health.jsx';
+import L12 from '../chapters/L12_longevity_physical.jsx';
+import L13 from '../chapters/L13_hospice.jsx';
+import L14 from '../chapters/L14_old_not_diagnosis.jsx';
 
-export const chapters = [L1, L2, L3, L4, L5, L6, L7, L8, L9, L10];
+export const chapters = [L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14];

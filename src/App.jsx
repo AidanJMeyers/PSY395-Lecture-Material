@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import ChapterView from './components/ChapterView.jsx';
 import ExamView from './components/ExamView.jsx';
 import ReviewLaterView from './components/ReviewLaterView.jsx';
+import FinalReviewView from './components/FinalReviewView.jsx';
 import { chapters } from './data/chapters.js';
 import { examSets, examFor } from './data/exams.js';
 import { quizzes, courseInfo } from './data/quizzes.js';
@@ -71,7 +72,9 @@ export default function App() {
   }, []);
 
   const currentChapter = chapters.find((c) => `ch${c.id}` === active);
-  const activeExamQuizId = active.startsWith('exam-') ? Number(active.slice(5)) : null;
+  const activeExamQuizId = active.startsWith('exam-')
+    ? (/^\d+$/.test(active.slice(5)) ? Number(active.slice(5)) : active.slice(5))
+    : null;
   const activeExam = activeExamQuizId != null ? examFor(activeExamQuizId) : null;
   const activeExamQuiz = activeExam ? quizzes.find((q) => q.id === activeExam.quizId) : null;
 
@@ -163,6 +166,22 @@ export default function App() {
                         </button>
                       );
                     })}
+                    {qz.id === 'final' && (
+                      <button
+                        onClick={() => go('finalreview')}
+                        className={`w-full text-left px-3 py-2.5 rounded-lg text-sm transition flex items-start gap-3 ${
+                          active === 'finalreview' ? 'bg-violet-600 text-white shadow' : 'text-slate-300 hover:bg-slate-800'
+                        }`}
+                      >
+                        <span className="text-base">📘</span>
+                        <span className="flex-1">
+                          <div className="font-semibold">Final Review Page</div>
+                          <div className={`text-[10px] mt-0.5 ${active === 'finalreview' ? 'text-violet-100' : 'text-slate-500'}`}>
+                            Her review sheet, answered · pulls from all {chapters.length} lectures
+                          </div>
+                        </span>
+                      </button>
+                    )}
                     {ex && (
                       <button
                         onClick={() => go(`exam-${qz.id}`)}
@@ -172,7 +191,7 @@ export default function App() {
                       >
                         <span className="text-base">🎯</span>
                         <span className="flex-1">
-                          <div className="font-semibold">{qz.label} Practice Quiz</div>
+                          <div className="font-semibold">{qz.id === 'final' ? 'Final Practice Exam' : `${qz.label} Practice Quiz`}</div>
                           <div className={`text-[10px] mt-0.5 ${active === `exam-${qz.id}` ? 'text-emerald-100' : 'text-slate-500'}`}>
                             {progress[`exam-${qz.id}`]?.reviewed || 0}/{ex.questions.length} answered · answer key included
                           </div>
@@ -250,6 +269,8 @@ export default function App() {
             subtitle={activeExamQuiz ? `${activeExamQuiz.date} · ${activeExamQuiz.topics}` : undefined}
             focus={activeExamQuiz?.focus}
           />
+        ) : active === 'finalreview' ? (
+          <FinalReviewView onNavigate={go} />
         ) : active === 'review' ? (
           <ReviewLaterView chapters={chapters} exams={examLinks} onNavigate={navigate} />
         ) : currentChapter ? (
@@ -310,7 +331,7 @@ function HomeView({ onNavigate, progress, overallPct }) {
         <div className="flex flex-wrap gap-6 mt-5">
           <div><div className="text-2xl font-bold">{overallPct}%</div><div className="text-xs text-sky-100">reviewed</div></div>
           <div><div className="text-2xl font-bold">{chapters.length}</div><div className="text-xs text-sky-100">lectures</div></div>
-          <div><div className="text-2xl font-bold">{readyQuizzes.length}</div><div className="text-xs text-sky-100">quizzes built</div></div>
+          <div><div className="text-2xl font-bold">{readyQuizzes.length}</div><div className="text-xs text-sky-100">units built</div></div>
           <div><div className="text-2xl font-bold">{totalQuestions}</div><div className="text-xs text-sky-100">practice questions</div></div>
         </div>
       </div>
@@ -333,10 +354,24 @@ function HomeView({ onNavigate, progress, overallPct }) {
           </>
         )}
         <div className="mt-4 text-sm text-slate-700 bg-slate-50 border-l-4 border-slate-300 p-3 rounded-r">
-          <strong>Format:</strong> {courseInfo.quizFormat}
+          <strong>Format:</strong> {q.id === 'final' ? courseInfo.finalFormat : courseInfo.quizFormat}
         </div>
         {q.note && <p className="mt-2 text-xs text-slate-500">ℹ️ {q.note}</p>}
       </div>
+
+      {q.id === 'final' && (
+        <button
+          onClick={() => onNavigate('finalreview')}
+          className="mt-6 w-full text-left bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-700 text-white rounded-xl p-5 shadow hover:shadow-lg transition"
+        >
+          <div className="text-xl font-bold">📘 Final Review Page — start here</div>
+          <div className="text-sm text-indigo-50 mt-1 max-w-2xl">
+            Every line of Dr. Held’s review sheet, in her order, answered from the slides, her annotations and both
+            guest lectures — with the four likely essay prompts and a build order for each. Pulls from all{' '}
+            {chapters.length} lectures in one place.
+          </div>
+        </button>
+      )}
 
       <div className={`mt-6 grid gap-4 ${lectures.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         {lectures.map((ch) => {
@@ -405,6 +440,7 @@ function HomeView({ onNavigate, progress, overallPct }) {
         </div>
       )}
 
+      {quizzes.some((x) => !x.ready) && (
       <div className="mt-6 bg-white border border-slate-200 rounded-xl p-5">
         <h3 className="font-bold text-slate-900">Coming up this semester</h3>
         <p className="text-xs text-slate-500 mt-0.5">
@@ -420,6 +456,7 @@ function HomeView({ onNavigate, progress, overallPct }) {
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 }

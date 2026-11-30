@@ -155,3 +155,82 @@ block 3g rather than as page images.
 |---|---|
 | `L4/L4_s09_p10.jpg` | An intermediate "build" of the Medicare slide (Part B text revealed, Advantage column still empty). Everything on it also appears on L4_s10_p11, which adds her $202 note. |
 | *(page 1 of the annotated PDF)* | OneNote page title only ("Laws, Policies, and Efforts — Monday, September 14, 2026"); no slide, so nothing was rendered. |
+
+---
+
+# Quiz 5, Quiz 6 and the Final Exam — Lectures 11–14
+
+> Lectures 6–10 (Quiz 3 and Quiz 4) were not catalogued slide-by-slide in this file.
+> Their images follow the same convention: `images/L<n>/L<n>_sNN.jpg`, numbered in deck order.
+
+## Sources and method
+
+Four decks were pulled from Canvas course 25237 with Claude in Chrome, converted to PDF where
+needed (PowerPoint COM `SaveCopyAs`, format 32), rendered one page per slide with PyMuPDF at
+~150 dpi, cropped to the slide frame and saved as optimized JPEG.
+
+| Folder | Source deck(s) | Images | Mapping |
+|---|---|---|---|
+| `images/L11/` | Mental Health Day 1 + Day 2 | 26 | `s01–s11` = Day 1 pages 1–11; `s12–s26` = Day 2 pages 1–15 |
+| `images/L12/` | Mental Health (final run) + Longevity Day 2 | 26 | `s01–s17` = mental-health run pages 1–17; `s18–s26` = Longevity pages 1–9 |
+| `images/L13/` | AdventHealth Hospice — "Hospice 101" (guest) | 33 | `sNN` = deck page NN, 1:1 |
+| `images/L14/` | Dr. Stacey Dunn — "Old Is Not a Diagnosis" (guest) | 19 | `sNN` = deck slide NN, 1:1 |
+
+## Placement
+
+### Lecture 11 — `images/L11/` (Mental Health in Older Adulthood)
+| File | Block | Content |
+|---|---|---|
+| L11_s01 | 11a | Normative mental health trends — positivity effect, positive self-perceptions and longevity |
+| L11_s02, s03 | 11b | Geropsychology (APA definition) |
+| L11_s04 | 11c | Prevalence of mental disorders in older adulthood |
+| L11_s05, s06 | 11d | Anxiety disorders · anxiety disorders in older adults |
+| L11_s08, s09 | 11e | Older adults with OCD / hoarding |
+| L11_s18, s19 | 11f | Depression — DSM-IV → DSM-5 changes · MDD risk factors |
+| L11_s20, s21 | 11g | Widowhood · the widowhood effect |
+| L11_s22, s23 | 11h | Grief after spousal loss · stages of grief |
+| L11_s24, s26 | 11i | Elder mistreatment · elder fraud |
+
+### Lecture 12 — `images/L12/` (Longevity, Health & Physical Functioning)
+| File | Block | Content |
+|---|---|---|
+| L12_s12 | 12a | "AGING ______" terminology slide (aging well / anti-aging / healthy aging / aging forward / smart aging) |
+| L12_s18, s19 | 12b | Weight changes · height changes |
+| L12_s21, s22, s23 | 12c | Menopause · andropause · hormone replacement therapy |
+| L12_s24 | 12d | Sleep changes |
+| L12_s25 | 12e | Vision changes — cataract, glaucoma, ARMD |
+| L12_s26 | 12f | Hearing changes — presbycusis, tinnitus, how to communicate |
+| L12_s13, s14 | 12g | The two media debriefs (Ethics Talk on disability ethics and ageism; "Aging Forward," Mayo Clinic) |
+
+### Lecture 13 — `images/L13/` (Hospice & End-of-Life Care — guest)
+| File | Block | Content |
+|---|---|---|
+| L13_s02, s04 | 13a | Objectives · history of hospice (1842 Lyon, 1973 Mount, 1974 Wald, 1982 Medicare benefit) |
+| L13_s06, s08 | 13b | Hospice versus palliative care · the differences table |
+| L13_s10, s12 | 13c | A "good death" (IOM 1997) · 11 core themes |
+| L13_s13, s14 | 13d | Hospice myths · hospice facts |
+| L13_s16, s18 | 13e | Who qualifies under the Medicare hospice benefit · clinical services |
+| L13_s19, s20, s21 | 13f | The interdisciplinary team · supporting the family (13 months of bereavement) |
+| L13_s23, s24 | 13g | Factors that may increase risk · PTSD and veterans |
+
+### Lecture 14 — `images/L14/` ("Old Is Not a Diagnosis" — guest)
+| File | Block | Content |
+|---|---|---|
+| L14_s03, s04 | 14a | What brings older adults to therapy · what they bring |
+| L14_s05 | 14b | 75+ — highest suicide rate of any age group |
+| L14_s06, s07 | 14c | Views of aging shape health (Levy et al., 2002) · ageism is a global health risk (Chang et al., 2020) |
+| L14_s11, s13 | 14d | Therapy works at any age · the toolkit and adaptations |
+| L14_s16 | 14e | "I don't want to be a burden" — perceived burdensomeness |
+| L14_s17, s18 | 14f | Well-being often rises with age · we may retire but our needs don't |
+| L14_s02, s08, s09, s14 | 14g | The three in-class exercises — "One word," "What Remains," and the case study |
+
+## Not placed
+
+| File(s) | Reason |
+|---|---|
+| `L11/L11_s07, s10, s11, s14, s16, s17, s25` | Blank or transition pages with no slide content. |
+| `L11/L11_s12, s13, s15` | Day 2 repeats the anxiety and OCD slides from Day 1; the Day 1 versions are used. |
+| `L12/L12_s01–s11, s15–s17` | The mental-health run duplicates grief, MDD and widowhood content already placed in Lecture 11 (blocks 11f–11h), plus blank pages. |
+| `L12/L12_s20` | "HORMONE CHANGES" section-divider slide — no content of its own. |
+| `L13/L13_s01, s03, s05, s07, s09, s11, s15, s17, s22, s25–s33` | Title page, references page, and intermediate animation builds of slides whose final build is used. The veteran-specific builds (s25–s29) are fully covered in text in block 13g. |
+| `L14/L14_s01, s10, s12, s15, s19` | Title slide, a blank, an earlier build of the toolkit slide (s13 is used), and the two closing slides whose text is quoted in block 14f. |
